@@ -1,0 +1,33 @@
+{
+  "name": "MYCALC 680X — Máy tính khoa học học sinh",
+  "short_name": "MYCALC",
+  "description": "Ứng dụng máy tính khoa học MYCALC hỗ trợ học sinh THCS & THPT học tập thuận lợi trên PC và điện thoại, hoạt động ngoại tuyến.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#eef2f6",
+  "theme_color": "#2563eb",
+  "lang": "vi",
+  "categories": ["education", "utilities"],
+  "icons": [
+    {
+      "src": "./icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

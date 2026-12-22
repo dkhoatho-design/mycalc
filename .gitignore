@@ -1,0 +1,28 @@
+# Dependencies & build outputs (publish binaries via GitHub Releases)
+node_modules/
+dist/
+dist-pc/
+**/build-tmp/
+android/
+ios/
+
+# Binaries & signing keys (never commit!)
+*.exe
+*.apk
+*.aab
+*.idsig
+*.zip
+*.jks
+*.keystore
+signing.properties
+
+# Logs, secrets & temp files
+.env
+.env.*
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

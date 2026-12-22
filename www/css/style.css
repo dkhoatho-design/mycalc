@@ -1,0 +1,1519 @@
+/* ==========================================================================
+   MYCALC 580X EDU — Classic Ergonomic Scientific Calculator Layout
+   Charcoal default theme matching familiar Vietnamese student keypad layout,
+   with switchable themes (Charcoal, White, Gray, Pink, Blue).
+   ========================================================================== */
+
+:root {
+  --page-bg: #e5e9f0;
+  --shell-bg: linear-gradient(180deg, #4b4d52 0%, #3f4146 55%, #37393e 100%);
+  --shell-border: #26282c;
+  --shell-shadow: 0 22px 54px rgba(15, 23, 42, 0.28), 0 4px 12px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+
+  --brand-color: #f8fafc;
+  --model-color: #60a5fa;
+  --subtitle-color: #cbd5e1;
+
+  --lcd-bezel: #121316;
+  --lcd-bg: linear-gradient(180deg, #d7e1d5 0%, #cdd8cb 100%);
+  --lcd-text: #111827;
+  --lcd-muted: #374151;
+  --lcd-border: #25282c;
+
+  --key-round-bg: linear-gradient(180deg, #9ca0a8 0%, #7f848c 100%);
+  --key-round-border: #2d2f34;
+
+  --dpad-outer: #2c2e33;
+  --dpad-btn-bg: linear-gradient(180deg, #9ca0a8 0%, #838890 100%);
+  --dpad-btn-text: #1f2937;
+
+  --key-sci-bg: linear-gradient(180deg, #1d1f23 0%, #0d0e11 100%);
+  --key-sci-text: #ffffff;
+  --key-sci-border: #050506;
+
+  --key-num-bg: linear-gradient(180deg, #f8f9fa 0%, #e4e7ec 100%);
+  --key-num-text: #181a1f;
+  --key-num-border: #2b2d32;
+
+  --key-blue-bg: linear-gradient(180deg, #4a88ff 0%, #2f6ce6 100%);
+  --key-blue-text: #ffffff;
+  --key-blue-border: #1d4ed8;
+
+  --legend-shift: #f2cf66;
+  --legend-alpha: #f27c85;
+  --legend-base: #76b9f0;
+  --legend-purple: #b8a3f8;
+  --legend-white: #f1f5f9;
+
+  --calc-scale: 1;
+}
+
+/* ---- Alternative Shell Themes (Trắng Kem, Hồng Nhạt, Xanh Nhạt, Xám Xi Măng) ---- */
+.calc-shell[data-theme="cream"] {
+  --shell-bg: linear-gradient(180deg, #faf6ec 0%, #f3ecdc 55%, #e9e0cc 100%);
+  --shell-border: #cfc4ac;
+  --brand-color: #2c261d;
+  --model-color: #b45309;
+  --subtitle-color: #6b6152;
+  --lcd-bezel: #2a2824;
+  --key-round-bg: linear-gradient(180deg, #e7dfd0 0%, #d4cab6 100%);
+  --key-round-border: #a89d88;
+  --dpad-outer: #c9bfa9;
+  --dpad-btn-bg: linear-gradient(180deg, #fffdf8 0%, #ebe3d3 100%);
+  --key-sci-bg: linear-gradient(180deg, #3a352f 0%, #24201c 100%);
+  --key-sci-border: #171412;
+  --key-num-bg: linear-gradient(180deg, #fffefb 0%, #f5efe3 100%);
+  --key-num-border: #c5baa4;
+  --legend-shift: #9a4b00;
+  --legend-alpha: #c41e3a;
+  --legend-base: #0369a1;
+  --legend-purple: #6d28d9;
+  --legend-white: #2c261d;
+}
+
+.calc-shell[data-theme="pink"] {
+  --shell-bg: linear-gradient(180deg, #fff2f6 0%, #fae0ea 55%, #f3cedd 100%);
+  --shell-border: #dfa8bf;
+  --brand-color: #831843;
+  --model-color: #be185d;
+  --subtitle-color: #9d174d;
+  --lcd-bezel: #3b1c2e;
+  --key-round-bg: linear-gradient(180deg, #f8c8dc 0%, #eba5c2 100%);
+  --key-round-border: #c97b9c;
+  --dpad-outer: #df9cb8;
+  --dpad-btn-bg: linear-gradient(180deg, #fff7fa 0%, #f7d9e6 100%);
+  --key-sci-bg: linear-gradient(180deg, #4b1d36 0%, #311022 100%);
+  --key-sci-border: #1f0815;
+  --key-num-bg: linear-gradient(180deg, #ffffff 0%, #fdf2f7 100%);
+  --key-num-border: #e0a8c0;
+  --key-blue-bg: linear-gradient(180deg, #ec4899 0%, #db2777 100%);
+  --key-blue-border: #9d174d;
+  --legend-shift: #9a4b00;
+  --legend-alpha: #be123c;
+  --legend-base: #0369a1;
+  --legend-purple: #6d28d9;
+  --legend-white: #831843;
+}
+
+.calc-shell[data-theme="sky"] {
+  --shell-bg: linear-gradient(180deg, #eef7ff 0%, #d8ecfe 55%, #c2e0fb 100%);
+  --shell-border: #8fbde8;
+  --brand-color: #1e3a5f;
+  --model-color: #0369a1;
+  --subtitle-color: #3b638c;
+  --lcd-bezel: #162a42;
+  --key-round-bg: linear-gradient(180deg, #cbe3fa 0%, #a8cef4 100%);
+  --key-round-border: #78addf;
+  --dpad-outer: #9cc4ea;
+  --dpad-btn-bg: linear-gradient(180deg, #f8fcff 0%, #dbeefe 100%);
+  --key-sci-bg: linear-gradient(180deg, #1e344d 0%, #102033 100%);
+  --key-sci-border: #0a1522;
+  --key-num-bg: linear-gradient(180deg, #ffffff 0%, #f0f8ff 100%);
+  --key-num-border: #9ec5ea;
+  --legend-shift: #9a4b00;
+  --legend-alpha: #c41e3a;
+  --legend-base: #0369a1;
+  --legend-purple: #6d28d9;
+  --legend-white: #1e3a5f;
+}
+
+.calc-shell[data-theme="cement"] {
+  --shell-bg: linear-gradient(180deg, #bcc2c8 0%, #a7aeb5 55%, #949ba3 100%);
+  --shell-border: #707780;
+  --brand-color: #181c20;
+  --model-color: #1d4ed8;
+  --subtitle-color: #2d333b;
+  --lcd-bezel: #1d2126;
+  --key-round-bg: linear-gradient(180deg, #d2d6dc 0%, #b4bac2 100%);
+  --key-round-border: #6c737c;
+  --dpad-outer: #7f8790;
+  --dpad-btn-bg: linear-gradient(180deg, #e5e8ec 0%, #c7cdd4 100%);
+  --key-sci-bg: linear-gradient(180deg, #2b3036 0%, #181b1f 100%);
+  --key-sci-border: #0e1013;
+  --key-num-bg: linear-gradient(180deg, #f5f6f8 0%, #e2e5e9 100%);
+  --key-num-border: #7c838c;
+  --legend-shift: #7c3800;
+  --legend-alpha: #a6132b;
+  --legend-base: #075985;
+  --legend-purple: #5b21b6;
+  --legend-white: #181c20;
+}
+
+/* Classic 570S Style Variant */
+.calc-shell[data-model="570s"] {
+  --lcd-bg: linear-gradient(180deg, #cdd8bd 0%, #becba9 100%);
+  --model-color: #f87171;
+}
+
+/* ---- Reset & Base ---- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  overscroll-behavior: none;
+  background: var(--page-bg);
+  color: #0f172a;
+  font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+  touch-action: manipulation;
+  -webkit-text-size-adjust: 100%;
+}
+
+.app-root {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: max(6px, env(safe-area-inset-top)) max(6px, env(safe-area-inset-right)) max(6px, env(safe-area-inset-bottom)) max(6px, env(safe-area-inset-left));
+  gap: 6px;
+}
+
+/* ---- Keylog Dock Bar ---- */
+.keylog-dock {
+  width: 100%;
+  max-width: 440px;
+  background: #ffffff;
+  border: 1px solid #d5dde7;
+  border-radius: 14px;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.1);
+  padding: 9px 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.keylog-dock.hidden { display: none; }
+.keylog-dock.collapsed .keylog-body,
+.keylog-dock.collapsed .keylog-actions { display: none; }
+
+.keylog-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.keylog-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  font-size: 13.5px;
+  color: #0f172a;
+}
+.keylog-count {
+  font-weight: 600;
+  font-size: 11.5px;
+  color: #64748b;
+  background: #f1f5f9;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+.keylog-head-btns { display: flex; gap: 5px; }
+.icon-sm-btn {
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  border: 1px solid #d5dde7;
+  background: #fff;
+  color: #334155;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+}
+.icon-sm-btn:hover { background: #f1f5f9; }
+
+.keylog-body {
+  min-height: 38px;
+  max-height: 76px;
+  overflow-y: auto;
+  border: 1px solid #e2e8f0;
+  border-radius: 9px;
+  padding: 5px 7px;
+  background: #f8fafc;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  align-content: flex-start;
+}
+.keylog-empty { font-size: 11.5px; color: #94a3b8; padding: 3px; }
+.kcap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 5px;
+  border-radius: 4px;
+  border: 1px solid #94a3b8;
+  background: linear-gradient(180deg, #ffffff 0%, #e9eef5 100%);
+  box-shadow: 0 1px 0 #94a3b8;
+  font-size: 11px;
+  font-weight: 700;
+  color: #0f172a;
+  font-family: 'Cambria Math', 'Segoe UI', sans-serif;
+}
+.kcap.kcap-last {
+  background: #dbeafe;
+  border-color: #2563eb;
+  color: #1e3a8a;
+}
+
+.keylog-actions { display: flex; gap: 6px; }
+.kl-btn {
+  flex: 1;
+  height: 30px;
+  border-radius: 8px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #1e293b;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+.kl-btn.primary { background: #2563eb; border-color: #2563eb; color: #ffffff; }
+.kl-btn.primary:hover { background: #1d4ed8; }
+.kl-btn.icon-only { flex: 0 0 34px; }
+
+/* ---- Calculator Shell ---- */
+.calc-stage {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  overflow: hidden;
+}
+
+.calc-shell {
+  position: relative;
+  width: 392px;
+  max-width: 392px;
+  flex-shrink: 0;
+  background: var(--shell-bg);
+  border: 2px solid var(--shell-border);
+  border-radius: 26px;
+  padding: 10px 13px 12px;
+  box-shadow: var(--shell-shadow);
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  transform: scale(var(--calc-scale));
+  transform-origin: center center;
+  transition: transform 0.14s ease;
+}
+
+/* Slim Header Bar above Black LCD Bezel */
+.calc-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 2px 7px;
+}
+.brand-inline {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  background: transparent;
+  border: none;
+  padding: 2px 4px;
+  margin: -2px -4px;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: background 0.14s ease, transform 0.1s ease;
+}
+.brand-inline:hover {
+  background: rgba(59, 130, 246, 0.16);
+}
+.brand-inline:active {
+  transform: scale(0.97);
+}
+.brand-name {
+  font-size: 15px;
+  font-weight: 900;
+  letter-spacing: 0.9px;
+  color: var(--brand-color);
+}
+.brand-name sup { font-size: 9px; font-weight: 700; }
+.model-name {
+  font-size: 11.5px;
+  font-weight: 800;
+  color: var(--model-color);
+  letter-spacing: 0.4px;
+}
+
+.header-tools {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.hdr-pill {
+  height: 24px;
+  min-width: 24px;
+  padding: 0 7px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--brand-color);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11.5px;
+  font-weight: 800;
+  transition: background 0.12s ease, transform 0.1s ease;
+}
+.calc-shell[data-theme="cream"] .hdr-pill,
+.calc-shell[data-theme="cement"] .hdr-pill,
+.calc-shell[data-theme="sky"] .hdr-pill,
+.calc-shell[data-theme="pink"] .hdr-pill {
+  border-color: rgba(15, 23, 42, 0.18);
+  background: rgba(255, 255, 255, 0.72);
+}
+.hdr-pill:hover { background: rgba(59, 130, 246, 0.28); transform: scale(1.04); }
+.hdr-pill:active { transform: scale(0.95); }
+
+/* ---- Iconic Thick Black LCD Bezel ---- */
+.lcd-bezel {
+  background: var(--lcd-bezel);
+  padding: 10px 11px 12px;
+  border-radius: 18px;
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.65), 0 1px 0 rgba(255, 255, 255, 0.12);
+  margin-bottom: 10px;
+}
+
+.lcd-screen {
+  position: relative;
+  background: var(--lcd-bg);
+  border: 1.5px solid var(--lcd-border);
+  border-radius: 10px;
+  height: 196px;
+  min-height: 196px;
+  max-height: 196px;
+  flex-shrink: 0;
+  padding: 6px 10px 8px;
+  color: var(--lcd-text);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.14);
+}
+
+.lcd-status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  padding-bottom: 3px;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.12);
+  margin-bottom: 4px;
+  gap: 4px;
+}
+.status-flags { display: flex; align-items: center; gap: 4px; }
+.sflag {
+  padding: 0 4px;
+  border-radius: 3px;
+  font-size: 9.5px;
+  line-height: 14px;
+}
+.sflag.active-shift { background: #b45309; color: #fff; }
+.sflag.active-alpha { background: #dc2626; color: #fff; }
+.sflag.active-sto { background: #0284c7; color: #fff; }
+.sflag.active-pill { background: #1e293b; color: #f8fafc; }
+.sflag.hidden { display: none; }
+.status-right { display: flex; align-items: center; gap: 5px; color: var(--lcd-muted); }
+
+/* Natural Math Display Area */
+.lcd-main {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+}
+.lcd-main.hidden { display: none; }
+
+.lcd-expr-wrap {
+  overflow-x: auto;
+  overflow-y: auto;
+  padding: 5px 2px 4px;
+  scrollbar-width: thin;
+  cursor: text;
+  flex: 1;
+  display: flex;
+  align-items: center;
+}
+.lcd-expr {
+  font-family: 'Cambria Math', 'STIX Two Math', Georgia, 'Segoe UI', serif;
+  font-size: 23px;
+  line-height: 1.45;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+}
+.lcd-result {
+  font-family: 'Cambria Math', 'STIX Two Math', Georgia, 'Segoe UI', serif;
+  font-size: 27px;
+  font-weight: 700;
+  text-align: right;
+  line-height: 1.25;
+  min-height: 38px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  gap: 6px;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+.lcd-result.is-error {
+  color: #b91c1c;
+  font-family: 'Segoe UI', sans-serif;
+  font-size: 16px;
+}
+.lcd-hint-tag {
+  font-family: 'Segoe UI', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  color: #334155;
+  background: rgba(15, 23, 42, 0.1);
+  padding: 2px 5px;
+  border-radius: 4px;
+  align-self: center;
+}
+
+/* Math AST Tokens */
+.m-expr { display: inline-flex; align-items: center; gap: 1px; }
+.m-tok { display: inline-block; padding: 0 0.5px; }
+.m-op { padding: 0 2px; }
+.m-var, .m-italic { font-style: italic; }
+.m-ans { font-family: 'Segoe UI', sans-serif; font-size: 0.78em; font-weight: 700; }
+.m-func { font-family: 'Segoe UI', sans-serif; font-size: 0.82em; font-weight: 600; }
+.m-sci10 { font-size: 0.8em; font-weight: 700; }
+
+.m-cursor {
+  display: inline-block;
+  width: 2px;
+  height: 1.12em;
+  background: #0f172a;
+  vertical-align: middle;
+  margin: 0 0.5px;
+  animation: blinkCursor 1s steps(1) infinite;
+}
+@keyframes blinkCursor {
+  0%, 55% { opacity: 1; }
+  56%, 100% { opacity: 0; }
+}
+.m-slot-empty { display: inline-block; color: #64748b; font-size: 0.82em; padding: 0 2px; }
+.m-slot-active {
+  display: inline-flex;
+  align-items: center;
+  min-width: 8px;
+  min-height: 1em;
+  background: rgba(37, 99, 235, 0.16);
+  border-radius: 2px;
+}
+
+/* Textbook-Standard Fraction (full-width bar spanning max(num, den), centered math axis) */
+.m-frac, .r-frac {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: center;
+  vertical-align: middle;
+  margin: 0 3px;
+  line-height: 1.15;
+  font-size: 0.84em;
+}
+.m-frac > .m-num, .r-frac > .r-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 5px 3px;
+  border-bottom: 1.7px solid currentColor;
+  text-align: center;
+  min-width: 16px;
+}
+.m-frac > .m-den, .r-frac > .r-den {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3px 5px 0;
+  text-align: center;
+  min-width: 16px;
+}
+.r-mixed { font-size: 0.76em; margin-left: 3px; }
+.m-mini-frac { font-size: 0.65em; margin: 0 2px; }
+
+/* Textbook-Standard Stretchable Square Root & N-th Root (seamless SVG hook + vinculum bar) */
+.m-sqrt, .r-sqrt, .m-nroot {
+  display: inline-flex;
+  align-items: stretch;
+  vertical-align: middle;
+  margin: 0 2px;
+  position: relative;
+}
+.m-rad-wrap {
+  display: inline-flex;
+  align-items: stretch;
+  width: 0.68em;
+  flex-shrink: 0;
+  margin-right: -0.5px;
+}
+.r-rad-wrap {
+  width: 0.62em;
+}
+.m-rad-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+}
+.m-rad-body, .r-rad-body {
+  border-top: 1.8px solid currentColor;
+  padding: 3px 4px 1px 3px;
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.15em;
+}
+.r-rad-body {
+  padding: 1px 3px 0 2px;
+}
+.m-root-idx {
+  font-size: 0.56em;
+  line-height: 1;
+  align-self: flex-start;
+  margin-right: -0.45em;
+  margin-top: 0.15em;
+  padding-right: 1px;
+  z-index: 1;
+}
+
+/* Superscript, Log Base, & Stretchable Absolute Value */
+.m-sup {
+  font-size: 0.68em;
+  align-self: flex-start;
+  margin-top: -0.18em;
+  margin-left: 0.5px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+}
+.m-logbase {
+  display: inline-flex;
+  align-items: center;
+}
+.m-sub {
+  font-size: 0.65em;
+  align-self: flex-end;
+  margin-bottom: -0.15em;
+  margin-right: 1px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+}
+.m-abs {
+  display: inline-flex;
+  align-items: stretch;
+  margin: 0 2px;
+}
+.m-abs-body {
+  display: inline-flex;
+  align-items: center;
+  border-left: 1.7px solid currentColor;
+  border-right: 1.7px solid currentColor;
+  padding: 1px 4px;
+}
+
+/* Textbook Calculus: Integral, Derivative, Summation */
+.m-integ, .m-sum, .m-deriv {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.5px;
+  margin: 0 2px;
+}
+.m-grp {
+  display: inline-flex;
+  align-items: center;
+}
+.m-paren {
+  font-weight: 500;
+  margin: 0 0.5px;
+}
+.m-dx {
+  font-size: 0.85em;
+  margin-left: 1px;
+}
+.m-int-sym {
+  font-size: 1.65em;
+  line-height: 0.9;
+  font-weight: 400;
+  padding: 0 1px;
+}
+.m-int-lims {
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  align-self: stretch;
+  min-height: 1.8em;
+  margin-left: -1px;
+  margin-right: 2px;
+}
+.m-lim {
+  font-size: 0.56em;
+  line-height: 1.05;
+  display: inline-flex;
+  align-items: center;
+}
+.m-lim-hi { margin-top: -2px; }
+.m-lim-lo { margin-bottom: -2px; }
+.m-sum-col {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 0.95;
+  margin-right: 2px;
+}
+.m-sum-sym {
+  font-size: 1.35em;
+  line-height: 0.95;
+}
+.m-at {
+  display: inline-flex;
+  align-items: flex-end;
+  align-self: stretch;
+  margin-left: 1px;
+}
+.m-at-bar {
+  display: inline-block;
+  width: 1.5px;
+  align-self: stretch;
+  background: currentColor;
+  margin-right: 2px;
+}
+.m-at-sub {
+  font-size: 0.6em;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+}
+.r-sci { font-size: 0.82em; }
+
+/* ---- LCD Mode Panel ---- */
+.lcd-panel {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  font-size: 12px;
+  line-height: 1.35;
+  padding-right: 2px;
+}
+.lcd-panel.hidden { display: none; }
+
+/* Familiar Monochrome Scientific Calculator MENU Grid (4×3) */
+.menu-screen {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  justify-content: space-between;
+  gap: 3px;
+}
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px 5px;
+  padding: 1px 0;
+  flex: 1;
+}
+.menu-tile {
+  position: relative;
+  border: none;
+  border-right: 1.5px solid #1e293b;
+  border-bottom: 1.5px solid #1e293b;
+  background: transparent;
+  border-radius: 2px;
+  padding: 2px 14px 3px 3px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #111827;
+  min-height: 41px;
+  transition: background 0.1s ease, color 0.1s ease;
+}
+.menu-tile:hover, .menu-tile.active {
+  background: #111827;
+  color: #e4ece1;
+}
+.menu-tile .mt-svg {
+  width: 34px;
+  height: 28px;
+  display: block;
+}
+.menu-tile .mt-badge {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 14px;
+  height: 15px;
+  background: #111827;
+  color: #e4ece1;
+  font-family: 'Segoe UI', monospace;
+  font-size: 10px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+.menu-tile:hover .mt-badge, .menu-tile.active .mt-badge {
+  background: #e4ece1;
+  color: #111827;
+}
+.menu-caption {
+  font-size: 11px;
+  font-weight: 800;
+  color: #111827;
+  border-top: 1px solid rgba(15, 23, 42, 0.2);
+  padding-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Solver UI inside LCD */
+.solver-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 5px;
+}
+.solver-title { font-weight: 800; font-size: 12px; color: #0f172a; }
+.solver-tabs { display: flex; gap: 4px; flex-wrap: wrap; margin-bottom: 5px; }
+.stab {
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 5px;
+  border: 1px solid rgba(15, 23, 42, 0.28);
+  background: rgba(255, 255, 255, 0.55);
+  color: #0f172a;
+  cursor: pointer;
+}
+.stab.active { background: #1e293b; color: #ffffff; }
+.solver-grid { display: grid; gap: 4px; margin-bottom: 5px; }
+.solver-row { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+.solver-input {
+  width: 54px;
+  padding: 3px 4px;
+  border: 1.5px solid #64748b;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.9);
+  color: #0f172a;
+  font-size: 12px;
+  font-weight: 700;
+  text-align: center;
+  outline: none;
+  transition: border-color 0.12s ease, background 0.12s ease, box-shadow 0.12s ease;
+}
+.solver-input.active-cell, .solver-input:focus {
+  border-color: #2563eb;
+  background: #fef9c3;
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.28);
+}
+.solver-input.wide { width: 135px; text-align: left; }
+.solver-btn {
+  padding: 3px 9px;
+  border-radius: 5px;
+  border: none;
+  background: #1e3a8a;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.solver-btn:hover { background: #1d4ed8; }
+.solver-btn.sec { background: #475569; }
+.solver-out {
+  background: rgba(255, 255, 255, 0.55);
+  border: 1px solid rgba(15, 23, 42, 0.16);
+  border-radius: 6px;
+  padding: 5px 7px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.sout-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 11.5px;
+}
+.sout-lbl { font-weight: 700; color: #334155; }
+.sout-val {
+  font-family: 'Cambria Math', Georgia, serif;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #0f172a;
+}
+.lcd-table { width: 100%; border-collapse: collapse; font-size: 11.5px; }
+.lcd-table th, .lcd-table td {
+  border: 1px solid rgba(15, 23, 42, 0.2);
+  padding: 2px 5px;
+  text-align: right;
+  font-family: 'Cambria Math', 'Segoe UI', monospace;
+}
+.lcd-table th { background: rgba(15, 23, 42, 0.12); text-align: center; font-family: 'Segoe UI', sans-serif; }
+
+/* Real calculator Statistics spreadsheet table */
+.stat-table-wrap {
+  max-height: 112px;
+  overflow-y: auto;
+  border: 1px solid rgba(15, 23, 42, 0.22);
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.55);
+  margin-bottom: 4px;
+}
+.stat-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+.stat-table th {
+  position: sticky;
+  top: 0;
+  background: #cbd5c9;
+  color: #0f172a;
+  font-size: 10.5px;
+  font-weight: 800;
+  padding: 2px 5px;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.25);
+  border-right: 1px solid rgba(15, 23, 42, 0.16);
+  text-align: center;
+}
+.stat-table td {
+  padding: 2px 6px;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.14);
+  border-right: 1px solid rgba(15, 23, 42, 0.14);
+  font-family: 'Cambria Math', 'Segoe UI', monospace;
+  font-weight: 700;
+  color: #0f172a;
+  height: 22px;
+}
+.stat-table td.stat-idx {
+  width: 30px;
+  text-align: center;
+  background: rgba(15, 23, 42, 0.08);
+  color: #475569;
+  font-family: 'Segoe UI', sans-serif;
+  font-size: 10.5px;
+}
+.stat-table td.stat-cell {
+  text-align: right;
+  cursor: pointer;
+}
+.stat-table td.stat-cell.active {
+  background: #fef08a;
+  outline: 2px solid #2563eb;
+  outline-offset: -2px;
+  color: #0f172a;
+}
+.stat-mini-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #1e293b;
+  background: rgba(15, 23, 42, 0.08);
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+/* ==========================================================================
+   ICONIC 580-STYLE UPPER CONTROL CLUSTER (Round Buttons + Diamond D-Pad + Row 1)
+   ========================================================================== */
+.top-cluster {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  grid-template-rows: auto auto;
+  gap: 6px 6px;
+  align-items: end;
+  margin-bottom: 7px;
+}
+
+/* Round silver buttons: SHIFT (col 1), ALPHA (col 2), MENU (col 5), ON (col 6) */
+.round-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+.round-lbl {
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.2px;
+  line-height: 1;
+  white-space: nowrap;
+}
+.kbtn-round {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 2px solid var(--key-round-border);
+  background: var(--key-round-bg);
+  box-shadow: 0 2.5px 0 rgba(0, 0, 0, 0.35), inset 0 2px 2px rgba(255, 255, 255, 0.35);
+  cursor: pointer;
+  transition: transform 0.06s ease, box-shadow 0.06s ease;
+}
+.kbtn-round:active, .kbtn-round.is-pressed {
+  transform: translateY(2px);
+  box-shadow: 0 0.5px 0 rgba(0, 0, 0, 0.4);
+}
+.kbtn-round.is-toggled-shift {
+  background: linear-gradient(180deg, #f59e0b 0%, #d97706 100%) !important;
+  border-color: #92400e !important;
+}
+.kbtn-round.is-toggled-alpha {
+  background: linear-gradient(180deg, #f43f5e 0%, #dc2626 100%) !important;
+  border-color: #881337 !important;
+}
+
+/* Center Elliptical Diamond D-Pad spanning columns 3-4 and rows 1-2 */
+.dpad-wrap {
+  grid-column: 3 / 5;
+  grid-row: 1 / 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  align-self: center;
+}
+.dpad-diamond {
+  position: relative;
+  width: 110px;
+  height: 78px;
+  border-radius: 50% / 48%;
+  background: var(--dpad-outer);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.14);
+}
+.dpad-seg {
+  position: absolute;
+  border: none;
+  background: var(--dpad-btn-bg);
+  color: var(--dpad-btn-text);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 9px;
+  font-weight: 900;
+  transition: filter 0.08s ease, transform 0.06s ease;
+}
+.dpad-seg:hover { filter: brightness(1.08); }
+.dpad-seg:active { filter: brightness(0.92); }
+.dpad-up {
+  top: 5px; left: 29px; width: 52px; height: 22px;
+  border-radius: 26px 26px 6px 6px;
+}
+.dpad-down {
+  bottom: 5px; left: 29px; width: 52px; height: 22px;
+  border-radius: 6px 6px 26px 26px;
+}
+.dpad-left {
+  top: 20px; left: 6px; width: 27px; height: 38px;
+  border-radius: 22px 5px 5px 22px;
+}
+.dpad-right {
+  top: 20px; right: 6px; width: 27px; height: 38px;
+  border-radius: 5px 22px 22px 5px;
+}
+.dpad-core {
+  position: absolute;
+  top: 26px; left: 37px; width: 36px; height: 26px;
+  border-radius: 50%;
+  background: var(--dpad-outer);
+  pointer-events: none;
+}
+
+/* ---- Scientific Keys (3 rows × 6 columns) & Num Keys (4 rows × 5 columns) ---- */
+.sci-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 5px 6px;
+  margin-bottom: 9px;
+}
+
+.num-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px 7px;
+}
+
+.key-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 2px;
+}
+
+.key-legends {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  min-height: 12px;
+  padding: 0 1px;
+  font-size: 9px;
+  font-weight: 800;
+  line-height: 1;
+  white-space: nowrap;
+}
+.key-legends.center { justify-content: center; }
+.lg-s { color: var(--legend-shift); }
+.lg-a { color: var(--legend-alpha); }
+.lg-b { color: var(--legend-base); }
+.lg-p { color: var(--legend-purple); }
+.lg-w { color: var(--legend-white); }
+.lg-box {
+  border-bottom: 1.5px solid var(--legend-base);
+  padding: 0 2px;
+}
+
+/* Base Scientific Black Key (-10% height) */
+.kbtn {
+  height: 31px;
+  border-radius: 7px;
+  border: 1.5px solid var(--key-sci-border);
+  background: var(--key-sci-bg);
+  color: var(--key-sci-text);
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 2px;
+  box-shadow: 0 2.5px 0 rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  transition: transform 0.06s ease, box-shadow 0.06s ease;
+}
+.kbtn:active, .kbtn.is-pressed {
+  transform: translateY(2px);
+  box-shadow: 0 0.5px 0 rgba(0, 0, 0, 0.5);
+}
+.kbtn.k-pill-top {
+  border-radius: 10px 10px 7px 7px;
+  font-size: 11.5px;
+  font-weight: 800;
+}
+.kbtn.k-math {
+  font-family: 'Cambria Math', Georgia, serif;
+  font-size: 14px;
+}
+
+/* Explicit math keycap typography (immune to flexbox vertical-align flattening!) */
+.k-sup {
+  font-size: 0.68em;
+  line-height: 1;
+  position: relative;
+  top: -0.46em;
+  margin-left: 0.5px;
+  display: inline-block;
+}
+.k-sub {
+  font-size: 0.6em;
+  line-height: 1;
+  position: relative;
+  top: 0.34em;
+  margin-left: 0.5px;
+  display: inline-block;
+}
+.k-box-fill {
+  display: inline-block;
+  width: 0.54em;
+  height: 0.62em;
+  background: currentColor;
+  border-radius: 1px;
+  vertical-align: middle;
+}
+.k-box-open {
+  display: inline-block;
+  width: 0.54em;
+  height: 0.62em;
+  border: 1.4px solid currentColor;
+  border-radius: 1px;
+  vertical-align: middle;
+}
+.k-frac-cap {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  line-height: 1;
+}
+.k-frac-bar {
+  width: 15px;
+  height: 1.5px;
+  background: currentColor;
+  display: block;
+}
+.k-sqrt-cap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.k-svg-cap {
+  display: block;
+  overflow: visible;
+}
+.key-legends sup {
+  font-size: 0.78em;
+  line-height: 0;
+  position: relative;
+  top: -0.35em;
+}
+.key-legends sub {
+  font-size: 0.75em;
+  line-height: 0;
+  position: relative;
+  top: 0.25em;
+}
+
+/* Big Crisp White Number & Operator Keys (-10% height) */
+.kbtn.k-num, .kbtn.k-op {
+  height: 41px;
+  border-radius: 8px;
+  background: var(--key-num-bg);
+  color: var(--key-num-text);
+  border: 1.5px solid var(--key-num-border);
+  font-size: 19px;
+  font-weight: 800;
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+.kbtn.k-op { font-size: 21px; font-weight: 700; }
+.kbtn.k-num-sm { font-size: 14.5px; font-weight: 800; }
+
+/* Iconic Bright Blue DEL & AC Keys (-10% height) */
+.kbtn.k-blue {
+  height: 41px;
+  border-radius: 8px;
+  background: var(--key-blue-bg);
+  color: var(--key-blue-text);
+  border: 1.5px solid var(--key-blue-border);
+  font-size: 15px;
+  font-weight: 800;
+  box-shadow: 0 3px 0 rgba(23, 37, 84, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+/* High contrast classroom key highlight */
+.kbtn.hi-last, .kbtn-round.hi-last, .dpad-seg.hi-last {
+  background: linear-gradient(180deg, #facc15 0%, #eab308 100%) !important;
+  color: #0f172a !important;
+  border-color: #a16207 !important;
+  box-shadow: 0 0 0 2.5px rgba(250, 204, 21, 0.65) !important;
+}
+
+/* Footer inside shell */
+.shell-footer-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 8px;
+  padding: 0 2px;
+  font-size: 10px;
+  color: var(--subtitle-color);
+}
+.offline-dot {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: 600;
+}
+.offline-dot::before {
+  content: '';
+  width: 6.5px;
+  height: 6.5px;
+  border-radius: 50%;
+  background: #22c55e;
+}
+
+/* ---- Toast & Modals ---- */
+.toast {
+  position: fixed;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: #0f172a;
+  color: #ffffff;
+  padding: 9px 16px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.28);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  z-index: 200;
+  max-width: 92vw;
+  text-align: center;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.48);
+  backdrop-filter: blur(3px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+  z-index: 100;
+}
+.modal-backdrop.hidden { display: none; }
+
+.modal-card {
+  width: 100%;
+  max-width: 460px;
+  max-height: 86vh;
+  background: #ffffff;
+  border-radius: 18px;
+  box-shadow: 0 24px 64px rgba(15, 23, 42, 0.28);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 13px 16px;
+  border-bottom: 1px solid #e2e8f0;
+}
+.modal-head h2 { margin: 0; font-size: 15.5px; font-weight: 800; color: #0f172a; }
+.modal-close {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  color: #334155;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 700;
+}
+.modal-close:hover { background: #e2e8f0; }
+
+.modal-body {
+  padding: 14px 16px 16px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.util-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+.util-card {
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  border-radius: 12px;
+  padding: 10px 11px;
+  cursor: pointer;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.util-card:hover { background: #eff6ff; border-color: #93c5fd; }
+.util-card strong { font-size: 13px; color: #0f172a; }
+.util-card span { font-size: 11px; color: #64748b; }
+
+.set-group { display: flex; flex-direction: column; gap: 6px; padding-bottom: 9px; border-bottom: 1px solid #f1f5f9; }
+.set-group:last-child { border-bottom: none; padding-bottom: 0; }
+.set-label { font-size: 13px; font-weight: 700; color: #0f172a; }
+.set-desc { font-size: 11.5px; color: #64748b; }
+.pill-row { display: flex; gap: 6px; flex-wrap: wrap; }
+.opt-pill {
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1.5px solid #cbd5e1;
+  background: #ffffff;
+  color: #334155;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.opt-pill.active { background: #2563eb; border-color: #2563eb; color: #ffffff; }
+.swatch-row { display: flex; gap: 10px; flex-wrap: wrap; }
+.swatch-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  background: transparent;
+  border: none;
+  padding: 2px;
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 600;
+  color: #334155;
+}
+.swatch {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 2.5px solid #cbd5e1;
+  cursor: pointer;
+  transition: transform 0.12s ease;
+}
+.swatch-item:hover .swatch { transform: scale(1.08); }
+.swatch.active { border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.28); }
+
+/* Copyright / About Notice Card */
+.copyright-card {
+  background: #fbe3d2;
+  border-radius: 20px;
+  padding: 18px 22px;
+  color: #1d32e8;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  font-style: italic;
+  font-size: 17px;
+  line-height: 1.65;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+.copyright-card a {
+  color: #3b7a8c;
+  text-decoration: underline;
+  font-weight: 600;
+}
+.copyright-card a:hover {
+  color: #1d4ed8;
+}
+
+.toggle-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.switch { position: relative; width: 42px; height: 23px; flex-shrink: 0; }
+.switch input { opacity: 0; width: 0; height: 0; }
+.slider {
+  position: absolute; inset: 0; background: #cbd5e1; border-radius: 999px; cursor: pointer; transition: background 0.16s ease;
+}
+.slider::before {
+  content: ''; position: absolute; width: 17px; height: 17px; left: 3px; top: 3px; border-radius: 50%; background: #ffffff; transition: transform 0.16s ease;
+}
+.switch input:checked + .slider { background: #2563eb; }
+.switch input:checked + .slider::before { transform: translateX(19px); }
+
+.search-box { width: 100%; padding: 8px 11px; border: 1.5px solid #cbd5e1; border-radius: 10px; font-size: 13px; outline: none; }
+.search-box:focus { border-color: #2563eb; }
+
+.info-card {
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 10px 12px;
+  background: #f8fafc;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.info-card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.info-card-head strong { font-size: 13px; color: #0f172a; }
+.lvl-tag { font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 999px; background: #dbeafe; color: #1e40af; }
+.formula-pre {
+  margin: 0;
+  font-family: 'Cambria Math', 'Segoe UI', monospace;
+  font-size: 12.5px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 7px 9px;
+  color: #0f172a;
+}
+.guide-keys { display: flex; flex-wrap: wrap; gap: 4px; }
+.guide-tip { font-size: 12px; color: #475569; line-height: 1.4; }
+.demo-btn {
+  align-self: flex-start;
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: none;
+  background: #2563eb;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.demo-btn:hover { background: #1d4ed8; }
+
+.hist-item {
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 8px 11px;
+  background: #f8fafc;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+.hist-item:hover { background: #eff6ff; border-color: #93c5fd; }
+
+.kbd-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+.kbd-table th, .kbd-table td { border-bottom: 1px solid #e2e8f0; padding: 5px 7px; text-align: left; }
+.kbd-table kbd {
+  background: #f1f5f9;
+  border: 1px solid #cbd5e1;
+  border-radius: 4px;
+  padding: 1px 5px;
+  font-family: monospace;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.prompt-field { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.prompt-field label { font-weight: 700; font-size: 13.5px; }
+.prompt-field input {
+  flex: 1; padding: 7px 10px; border: 1.5px solid #cbd5e1; border-radius: 8px; font-size: 14.5px; font-weight: 600;
+}
+.modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 4px; }
+.btn-primary {
+  padding: 8px 15px; border-radius: 9px; border: none; background: #2563eb; color: #ffffff; font-size: 13px; font-weight: 700; cursor: pointer;
+}
+.btn-secondary {
+  padding: 8px 13px; border-radius: 9px; border: 1px solid #cbd5e1; background: #ffffff; color: #334155; font-size: 13px; font-weight: 600; cursor: pointer;
+}
+
+/* ---- Mobile Optimization (fixed proportions, auto-fitted by JS to never overflow screen) ---- */
+@media (max-width: 440px) {
+  .app-root { padding: 2px 2px; }
+  .calc-shell { border-radius: 20px; padding: 9px 11px 11px; }
+  .lcd-bezel { padding: 8px 9px 10px; }
+  .lcd-screen { height: 196px; min-height: 196px; max-height: 196px; }
+}

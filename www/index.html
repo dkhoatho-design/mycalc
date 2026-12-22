@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#3f4146" />
+  <meta name="format-detection" content="telephone=no" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="MYCALC" />
+  <title>MYCALC 580X EDU — Máy tính khoa học học sinh</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+  <div class="app-root">
+    <!-- Optional Keylog Dock -->
+    <section id="keylog-dock" class="keylog-dock hidden" aria-label="Nhật ký phím bấm">
+      <div class="keylog-header">
+        <div class="keylog-title">
+          <span>Keylog</span>
+          <span id="keylog-count" class="keylog-count">0 phím</span>
+        </div>
+        <div class="keylog-head-btns">
+          <button id="btn-kl-collapse" class="icon-sm-btn" title="Thu gọn / Mở rộng">▲</button>
+          <button id="btn-kl-close" class="icon-sm-btn" title="Đóng Keylog">✕</button>
+        </div>
+      </div>
+      <div id="keylog-body" class="keylog-body">
+        <span class="keylog-empty">Các phím bạn bấm sẽ hiện tại đây để dễ ôn tập hoặc chép vào vở…</span>
+      </div>
+      <div class="keylog-actions">
+        <button id="btn-kl-copy" class="kl-btn primary">Sao chép chuỗi phím</button>
+        <button id="btn-kl-undo" class="kl-btn icon-only" title="Xóa phím cuối">⌫</button>
+        <button id="btn-kl-clear" class="kl-btn icon-only" title="Xóa hết">🗑</button>
+      </div>
+    </section>
+
+    <!-- Main Calculator Body -->
+    <div id="calc-stage" class="calc-stage">
+      <main id="calc-shell" class="calc-shell" data-theme="charcoal" data-model="580x">
+        <!-- Slim Header (Original MYCALC Branding + Quick Tools) -->
+        <header class="calc-header">
+          <button id="btn-brand-about" class="brand-inline" title="Thông tin bản quyền MYCALC">
+            <span class="brand-name">MYCALC<sup>®</sup></span>
+            <span id="model-title" class="model-name">580X EDU</span>
+          </button>
+          <div class="header-tools">
+            <button id="btn-open-formulas" class="hdr-pill" title="Sổ tay Công thức Toán-Lý-Hóa">CT</button>
+            <button id="btn-open-guides" class="hdr-pill" title="Hướng dẫn bấm máy học sinh">?</button>
+            <button id="btn-open-models" class="hdr-pill" title="Đổi kiểu máy & màu vỏ">⊞</button>
+            <button id="btn-open-utils" class="hdr-pill" title="Tiện ích & Cài đặt">i</button>
+          </div>
+        </header>
+
+        <!-- Wide Black Bezel LCD -->
+        <section class="lcd-bezel">
+          <div id="lcd-screen" class="lcd-screen">
+            <div class="lcd-status">
+              <div class="status-flags">
+                <span id="flag-shift" class="sflag active-shift hidden">S</span>
+                <span id="flag-alpha" class="sflag active-alpha hidden">A</span>
+                <span id="flag-sto" class="sflag active-sto hidden">STO</span>
+                <span id="flag-mem" class="sflag active-pill hidden">M</span>
+                <span class="sflag active-pill">Math</span>
+                <span id="flag-angle" class="sflag active-pill" title="Nhấn để đổi DEG / RAD / GRAD" style="cursor:pointer;">D</span>
+              </div>
+              <div class="status-right">
+                <span id="lcd-mode-name">1: Tính thường</span>
+              </div>
+            </div>
+
+            <!-- Natural Display View (Mode 1 & Mode 2) -->
+            <div id="lcd-main" class="lcd-main">
+              <div id="lcd-expr-wrap" class="lcd-expr-wrap">
+                <div id="lcd-expr" class="lcd-expr"><span style="font-family:sans-serif;font-size:12px;color:#b91c1c;white-space:normal;line-height:1.35;">⚠ Trình xem tệp (Zalo/Files) trên iPhone đang chặn JavaScript. Hãy mở link WebApp bằng <b>Safari</b> để máy tính hoạt động!</span></div>
+              </div>
+              <div id="lcd-result" class="lcd-result"></div>
+            </div>
+
+            <!-- Interactive Mode Menu & Solvers View -->
+            <div id="lcd-panel" class="lcd-panel hidden"></div>
+          </div>
+        </section>
+
+        <!-- Upper Cluster: SHIFT / ALPHA + Diamond D-Pad + MENU/SETUP / ON + Flanking OPTN / CALC / ∫ / x -->
+        <section class="top-cluster" aria-label="Điều khiển chính">
+          <!-- Row 1 Cols 1-2: Round SHIFT & ALPHA -->
+          <div class="round-cell">
+            <span class="round-lbl lg-s">SHIFT</span>
+            <button class="kbtn-round" data-key="SHIFT" data-cap="SHIFT" aria-label="SHIFT"></button>
+          </div>
+          <div class="round-cell">
+            <span class="round-lbl lg-a">ALPHA</span>
+            <button class="kbtn-round" data-key="ALPHA" data-cap="ALPHA" aria-label="ALPHA"></button>
+          </div>
+
+          <!-- Center Diamond D-Pad (Cols 3-4, Rows 1-2) -->
+          <div class="dpad-wrap">
+            <div class="dpad-diamond" aria-label="Phím điều hướng">
+              <button class="dpad-seg dpad-up" data-key="UP" data-cap="▲" title="Lên / Lịch sử">▲</button>
+              <button class="dpad-seg dpad-down" data-key="DOWN" data-cap="▼" title="Xuống / Lịch sử">▼</button>
+              <button class="dpad-seg dpad-left" data-key="LEFT" data-cap="◀" title="Trái">◀</button>
+              <button class="dpad-seg dpad-right" data-key="RIGHT" data-cap="▶" title="Phải">▶</button>
+              <div class="dpad-core"></div>
+            </div>
+          </div>
+
+          <!-- Row 1 Cols 5-6: Round MENU/SETUP & ON -->
+          <div class="round-cell">
+            <span class="round-lbl"><span class="lg-w">MENU</span> <span class="lg-s">SETUP</span></span>
+            <button class="kbtn-round" data-key="MENU" data-cap="MENU" aria-label="MENU SETUP"></button>
+          </div>
+          <div class="round-cell">
+            <span class="round-lbl lg-w">ON</span>
+            <button class="kbtn-round" data-key="ON" data-cap="ON" aria-label="ON"></button>
+          </div>
+
+          <!-- Row 2 Cols 1-2: OPTN & CALC -->
+          <div class="key-cell">
+            <div class="key-legends"></div>
+            <button class="kbtn k-pill-top" data-key="OPTN" data-cap="OPTN">OPTN</button>
+          </div>
+          <div class="key-cell">
+            <div class="key-legends"><span class="lg-s">SOLVE</span><span class="lg-a">=</span></div>
+            <button class="kbtn k-pill-top" data-key="CALC" data-cap="CALC">CALC</button>
+          </div>
+
+          <!-- Row 2 Cols 5-6: ∫ & x -->
+          <div class="key-cell">
+            <div class="key-legends"><span class="lg-s">d/dx</span><span class="lg-a">:</span></div>
+            <button class="kbtn k-pill-top k-math" data-key="INTEG" data-cap="∫" aria-label="Tích phân">
+              <svg class="k-svg-cap" width="24" height="19" viewBox="0 0 24 19" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M7.5 16.5C5.8 16.5 5.6 14.5 6.4 9.5C7.2 4.5 7.4 2.5 9.2 2.5" stroke-width="1.8" stroke-linecap="round"/>
+                <rect x="10.2" y="1.5" width="4" height="4.2" stroke-width="1.1"/>
+                <rect x="8.8" y="13.2" width="4" height="4.2" stroke-width="1.1"/>
+                <rect x="15.2" y="6.8" width="6.2" height="5.6" fill="currentColor" stroke="none" rx="0.6"/>
+              </svg>
+            </button>
+          </div>
+          <div class="key-cell">
+            <div class="key-legends"><span class="lg-s">Σ■</span><span class="lg-a">Π■</span></div>
+            <button class="kbtn k-pill-top k-math" data-key="VAR_X" data-cap="x"><i>x</i></button>
+          </div>
+        </section>
+
+        <!-- Scientific Keys (3 full rows × 6 columns matching reference layout) -->
+        <section class="sci-grid" aria-label="Phím chức năng khoa học">
+          <!-- Row A -->
+          <div class="key-cell">
+            <div class="key-legends"><span class="lg-s">a b/c</span><span class="lg-a">÷R</span></div>
+            <button class="kbtn k-math" data-key="FRAC" data-cap="■/□" aria-label="Phân số">
+              <span class="k-frac-cap">
+                <span class="k-box-fill" style="width:7px;height:6px;"></span>
+                <span class="k-frac-bar"></span>
+                <span class="k-box-open" style="width:7px;height:6px;"></span>
+              </span>
+            </button>
+          </div>
+          <div class="key-cell">
+            <div class="key-legends"><span class="lg-s"><sup>3</sup>√■</span><span class="lg-a"><sup>■</sup>√</span></div>
+            <button class="kbtn k-math" data-key="SQRT" data-cap="√■" aria-label="Căn bậc hai">
+              <svg class="k-svg-cap" width="22" height="16" viewBox="0 0 22 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round">
+                <path d="M1.5 9.5L4 8.5L6.8 14.5L11.2 2.2H20.5" stroke-linecap="round"/>
+                <rect x="12.2" y="5.5" width="6.5" height="7" fill="currentColor" stroke="none" rx="0.6"/>
+              </svg>
+            </button>
+          </div>
+          <div class="key-cell">
+            <div class="key-legends"><span class="lg-s">x<sup>3</sup></span><span class="lg-b">DEC</span></div>
+            <button class="kbtn k-math" data-key="SQ" data-cap="x²"><i>x</i><span class="k-sup">2</span></button>
+          </div>
+          <div class="key-cell">
+            <div class="key-legends"><span class="lg-s"><sup>■</sup>√□</span><span class="lg-b">HEX</span></div>
+            <button class="kbtn k-math" data-key="POW" data-cap="x^■"><i>x</i><span class="k-sup"><span class="k-box-fill" style="width:6px;height:7px;"></span></span></button>
+          </div>
+          <div class="key-cell">
+            <div class="key-legends"><span class="lg-s">10<sup>■</sup></span><span class="lg-b">BIN</span></div>
+            <button class="kbtn k-math" data-key="LOGBASE" data-cap="log■" aria-label="Logarit cơ số a">log<span class="k-sub"><span class="k-box-fill" style="width:5.5px;height:6px;"></span></span><span class="k-box-open" style="width:6.5px;height:7.5px;margin-left:1.5px;"></span></button>
+          </div>
+          <div class="key-cell">
+            <div class="key-legends"><span class="lg-s">e<sup>■</sup></span><span class="lg-b">OCT</span></div>
+            <button class="kbtn" data-key="LN" data-cap="ln">ln</button>
+          </div>
+
+          <!-- Row B -->
+          <div class="key-cell">
+            <div class="key-legends"><span class="lg-s">log</span><span class="lg-a lg-box">A</span></div>
+            <button class="kbtn" data-key="NEG" data-cap="(−)">(−)</button>
+          </div>
+          <div class="key-cell">
+            <div class="key-legends"><span class="lg-s">FACT</span><span class="lg-a lg-box">B</span></div>
+            <button class="kbtn" data-key="DMS" data-cap="°′″">°′″</button>
+          </div>
+          <div class="key-cell">
+            <div class="key-legends"><span class="lg-s">x!</span><span class="lg-a lg-box">C</span></div>
+            <button class="kbtn k-math" data-key="INV" data-cap="x⁻¹"><i>x</i><span class="k-sup">−1</span></button>
+          </div>
+          <div class="key-cell">
+            <div class="key-legends"><span class="lg-s">sin⁻¹</span><span class="lg-a lg-box">D</span></div>
+            <button class="kbtn" data-key="SIN" data-cap="sin">sin</button>
+          </div>
+          <div class="key-cell">
+            <div class="key-legends"><span class="lg-s">cos⁻¹</span><span class="lg-a lg-box">E</span></div>
+            <button class="kbtn" data-key="COS" data-cap="cos">cos</button>
+          </div>
+          <div class="key-cell">
+            <div class="key-legends"><span class="lg-s">tan⁻¹</span><span class="lg-a lg-box">F</span></div>
+            <button class="kbtn" data-key="TAN" data-cap="tan">tan</button>
+          </div>
+
+          <!-- Row C -->
+          <div class="key-cell">
+            <div class="key-legends center"><span class="lg-s">RECALL</span></div>
+            <button class="kbtn" data-key="STO" data-cap="STO">STO</button>
+          </div>
+          <div class="key-cell">
+            <div class="key-legends"><span class="lg-p">∠</span><span class="lg-s">←</span><span class="lg-p"><i>i</i></span></div>
+            <button class="kbtn" data-key="ENG" data-cap="ENG">ENG</button>
+          </div>
+          <div class="key-cell">
+            <div class="key-legends"><span class="lg-s">Abs</span><span class="lg-a"><i>x</i></span></div>
+            <button class="kbtn" data-key="LPAREN" data-cap="(">(</button>
+          </div>
+          <div class="key-cell">
+            <div class="key-legends"><span class="lg-s">,</span><span class="lg-a"><i>y</i></span></div>
+            <button class="kbtn" data-key="RPAREN" data-cap=")">)</button>
+          </div>
+          <div class="key-cell">
+            <div class="key-legends"><span class="lg-s">a b/c</span><span class="lg-a"><i>z</i></span></div>
+            <button class="kbtn" data-key="SD" data-cap="S⇔D">S⇔D</button>
+          </div>
+          <div class="key-cell">
+            <div class="key-legends"><span class="lg-s">M−</span><span class="lg-a">M</span></div>
+            <button class="kbtn" data-key="MPLUS" data-cap="M+">M+</button>
+          </div>
+        </section>
+
+        <!-- Main White Number Pad + Bright Blue DEL & AC (4 rows × 5 columns) -->
+        <section class="num-grid" aria-label="Bàn phím số và phép tính">
+          <!-- Row 1 -->
+          <div class="key-cell">
+            <div class="key-legends center"><span class="lg-s">CONST</span></div>
+            <button class="kbtn k-num" data-key="7" data-cap="7">7</button>
+          </div>
+          <div class="key-cell">
+            <div class="key-legends center"><span class="lg-s">CONV</span></div>
+            <button class="kbtn k-num" data-key="8" data-cap="8">8</button>
+          </div>
+          <div class="key-cell">
+            <div class="key-legends center"><span class="lg-s">RESET</span></div>
+            <button class="kbtn k-num" data-key="9" data-cap="9">9</button>
+          </div>
+          <div class="key-cell">
+            <div class="key-legends"><span class="lg-s">INS</span><span class="lg-a">UNDO</span></div>
+            <button class="kbtn k-blue" data-key="DEL" data-cap="DEL">DEL</button>
+          </div>
+          <div class="key-cell">
+            <div class="key-legends center"><span class="lg-s">OFF</span></div>
+            <button class="kbtn k-blue" data-key="AC" data-cap="AC">AC</button>
+          </div>
+
+          <!-- Row 2 -->
+          <div class="key-cell">
+            <div class="key-legends"></div>
+            <button class="kbtn k-num" data-key="4" data-cap="4">4</button>
+          </div>
+          <div class="key-cell">
+            <div class="key-legends"></div>
+            <button class="kbtn k-num" data-key="5" data-cap="5">5</button>
+          </div>
+          <div class="key-cell">
+            <div class="key-legends"></div>
+            <button class="kbtn k-num" data-key="6" data-cap="6">6</button>
+          </div>
+          <div class="key-cell">
+            <div class="key-legends"><span class="lg-s">nPr</span><span class="lg-a">GCD</span></div>
+            <button class="kbtn k-op" data-key="MUL" data-cap="×">×</button>
+          </div>
+          <div class="key-cell">
+            <div class="key-legends"><span class="lg-s">nCr</span><span class="lg-a">LCM</span></div>
+            <button class="kbtn k-op" data-key="DIV" data-cap="÷">÷</button>
+          </div>
+
+          <!-- Row 3 -->
+          <div class="key-cell">
+            <div class="key-legends"></div>
+            <button class="kbtn k-num" data-key="1" data-cap="1">1</button>
+          </div>
+          <div class="key-cell">
+            <div class="key-legends"></div>
+            <button class="kbtn k-num" data-key="2" data-cap="2">2</button>
+          </div>
+          <div class="key-cell">
+            <div class="key-legends"></div>
+            <button class="kbtn k-num" data-key="3" data-cap="3">3</button>
+          </div>
+          <div class="key-cell">
+            <div class="key-legends"><span class="lg-s">Pol</span><span class="lg-a">Int</span></div>
+            <button class="kbtn k-op" data-key="ADD" data-cap="+">+</button>
+          </div>
+          <div class="key-cell">
+            <div class="key-legends"><span class="lg-s">Rec</span><span class="lg-a">Intg</span></div>
+            <button class="kbtn k-op" data-key="SUB" data-cap="−">−</button>
+          </div>
+
+          <!-- Row 4 -->
+          <div class="key-cell">
+            <div class="key-legends center"><span class="lg-s">Rnd</span></div>
+            <button class="kbtn k-num" data-key="0" data-cap="0">0</button>
+          </div>
+          <div class="key-cell">
+            <div class="key-legends"><span class="lg-s">Ran#</span><span class="lg-a">RanInt</span></div>
+            <button class="kbtn k-num" data-key="DOT" data-cap=".">•</button>
+          </div>
+          <div class="key-cell">
+            <div class="key-legends"><span class="lg-s">π</span><span class="lg-a"><i>e</i></span></div>
+            <button class="kbtn k-num k-num-sm k-math" data-key="EXP10" data-cap="×10ˣ">×10<span class="k-sup"><i>x</i></span></button>
+          </div>
+          <div class="key-cell">
+            <div class="key-legends"><span class="lg-s">%</span><span class="lg-a">PreAns</span></div>
+            <button class="kbtn k-num k-num-sm" data-key="ANS" data-cap="Ans">Ans</button>
+          </div>
+          <div class="key-cell">
+            <div class="key-legends center"><span class="lg-s">≈</span></div>
+            <button class="kbtn k-op" data-key="EQ" data-cap="=">=</button>
+          </div>
+        </section>
+
+        <footer class="shell-footer-bar">
+          <span class="offline-dot" id="offline-status">Sẵn sàng dùng ngoại tuyến</span>
+          <span id="zoom-indicator">Freeware · MYCALC EDU · v1.3.1</span>
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- Universal Modal -->
+  <div id="modal-backdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="modal-title">Tiện ích</h2>
+        <button id="modal-close" class="modal-close" aria-label="Đóng">✕</button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Modular Offline Scripts -->
+  <script src="./js/math-core.js"></script>
+  <script src="./js/expr-tree.js"></script>
+  <script src="./js/formulas-data.js"></script>
+  <script src="./js/guides-data.js"></script>
+  <script src="./js/solvers.js"></script>
+  <script src="./js/sound-and-export.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>

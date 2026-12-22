@@ -1,0 +1,15 @@
+{
+  "appId": "edu.mycalc.app",
+  "appName": "MYCALC",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "android": {
+    "allowMixedContent": false,
+    "backgroundColor": "#3f4146"
+  },
+  "ios": {
+    "contentInset": "never",
+    "backgroundColor": "#3f4146",
+    "preferredContentMode": "mobile"
+  }
+}

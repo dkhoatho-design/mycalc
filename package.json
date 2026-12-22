@@ -1,0 +1,50 @@
+{
+  "name": "mycalc-edu",
+  "version": "1.0.0",
+  "description": "MYCALC 680X EDU — Ứng dụng máy tính khoa học cho học sinh (Web/PWA, Windows EXE, Android APK)",
+  "main": "electron/main.js",
+  "scripts": {
+    "start:pc": "electron .",
+    "build:exe": "electron-builder --win nsis portable",
+    "android:init": "npx cap add android",
+    "android:sync": "npx cap sync android",
+    "android:open": "npx cap open android",
+    "ios:init": "npx cap add ios",
+    "ios:sync": "npx cap sync ios",
+    "ios:open": "npx cap open ios"
+  },
+  "build": {
+    "appId": "edu.mycalc.app",
+    "productName": "MYCALC",
+    "directories": {
+      "output": "dist-pc"
+    },
+    "files": [
+      "electron/**/*",
+      "www/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        { "target": "nsis", "arch": ["x64"] },
+        { "target": "portable", "arch": ["x64"] }
+      ],
+      "icon": "www/icons/icon-512.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "shortcutName": "MYCALC"
+    }
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.1.2",
+    "@capacitor/core": "^6.1.2",
+    "@capacitor/ios": "^6.1.2"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.1.2",
+    "electron": "^32.2.0",
+    "electron-builder": "^25.1.8"
+  }
+}
